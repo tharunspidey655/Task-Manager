@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>Student Task Manager</h1>
+                <p>Organize your studies. Achieve your goals.</p>
+            </div>
+            <div class="profile">STUDENT</div>
+        </header>
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Tasks</h3>
+                <p id="pendingTasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed Tasks</h3>
+                <p id="completedTasks">0</p>
+            </div>
+
+        </section>
+
+        <!-- Progress -->
+        <section class="progress-section">
+            <h3>Overall Progress</h3>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+            <p id="progressText">0% Completed</p>
+        </section>
+
+<!-- ANALYTICS SECTION -->
+
+<section class="analytics">
+
+    <h2>Task Analytics</h2>
+
+    <div class="chart-container">
+
+        <div class="chart-card">
+            <h3>Task Completion Status</h3>
+            <canvas id="statusChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Tasks by Category</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- Add Task -->
+        <section class="task-form">
+
+            <h2>Add a New Task</h2>
+
+            <form id="taskForm">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter your task name"
+                    maxlength="100"
+                    required
+                >
+
+                <select id="categoryInput" required>
+                    <option value="Assignment">Assignment</option>
+                    <option value="Exam">Exam</option>
+                    <option value="Project">Project</option>
+                    <option value="Personal">Personal</option>
+                </select>
+
+                <input
+                    type="date"
+                    id="dateInput"
+                    required
+                >
+
+                <button type="submit" class="add-btn">
+                    + Add Task
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Task List -->
+        <section class="task-section">
+
+            <div class="task-heading">
+                <h2>My Tasks</h2>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                >
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+
+                <button class="filter-btn active"
+                    data-filter="all">All</button>
+
+                <button class="filter-btn"
+                    data-filter="pending">Pending</button>
+
+                <button class="filter-btn"
+                    data-filter="completed">Completed</button>
+
+            </div>
+
+            <!-- Tasks appear here -->
+            <div id="taskList"></div>
+
+        </section>
+
+        <footer>
+            <p>Student Task Manager | Built with HTML, CSS & JavaScript</p>
+        </footer>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
